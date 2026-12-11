@@ -199,14 +199,24 @@ Faz-se uma vez por máquina. A aplicação usa um utilizador próprio (`clinica_
 php artisan migrate:fresh --seed
 ```
 
-Este comando **apaga tudo** o que estiver na base de dados `clinica`, recria as tabelas e as vistas, e cria os quatro perfis e duas contas:
+Este comando **apaga tudo** o que estiver na base de dados `clinica`, recria as tabelas e as vistas, cria os quatro perfis e carrega os dados de demonstração: cinco especialidades, quatro profissionais de saúde com horário semanal, quinze pacientes (quatro deles fichas de balcão, sem conta) e consultas em todos os estados.
 
-| Conta | Perfil | Palavra-passe |
-|---|---|---|
-| `admin@example.com` | administrador | `password` |
-| `test@example.com` | rececionista | `password` |
+Contas para entrar (todas com a palavra-passe `password`):
 
-Não há pacientes, profissionais, especialidades nem consultas: os dados de demonstração são da issue #37 e ainda não existem. O roteiro da secção 9 cria à mão os dados de que precisa.
+| Conta | Perfil |
+|---|---|
+| `admin@example.com` | administrador |
+| `test@example.com` | rececionista |
+| `medica@example.com` | profissional de saúde (médica Ana Silva: Cardiologia e Medicina Geral e Familiar; atende à segunda, quarta e sexta) |
+| `paciente@example.com` | paciente |
+
+Os outros profissionais e pacientes têm emails gerados ao acaso; veem-se na área do administrador (**Utilizadores**).
+
+Para começar **sem** dados de demonstração (só os perfis e as contas do administrador e da rececionista), usado pelo roteiro da secção 9:
+
+```powershell
+php artisan migrate:fresh --seed --seeder=ContasBaseSeeder
+```
 
 Confirmar que as tabelas existem:
 
@@ -278,7 +288,11 @@ Mede as operações habituais com cerca de 29 000 consultas (RNF06). O resultado
 
 ## 9. Roteiro de teste das funcionalidades
 
-O roteiro segue uma ordem: cada parte cria os dados de que a seguinte precisa. Começar com a base de dados acabada de criar (`php artisan migrate:fresh --seed`).
+O roteiro segue uma ordem: cada parte cria os dados de que a seguinte precisa. Começar com uma base de dados **sem dados de demonstração**, porque o roteiro cria à mão especialidades e contas que os dados de demonstração já têm (por exemplo "Cardiologia" e `medica@example.com`):
+
+```powershell
+php artisan migrate:fresh --seed --seeder=ContasBaseSeeder
+```
 
 **Antes de começar:**
 
